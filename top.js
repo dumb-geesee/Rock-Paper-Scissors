@@ -1,48 +1,78 @@
 
+const rockBtn = document.querySelector("#rock");
+const paperBtn = document.querySelector("#paper");
+const scissorsBtn = document.querySelector("#scissors");
+ 
+rockBtn.addEventListener("click", ()=>{
+  playround("rock", getCC());
+});
+paperBtn.addEventListener("click", ()=>{
+  playround("paper", getCC());
+});
+scissorsBtn.addEventListener("click", ()=>{
+  playround("scissors", getCC());
+});
+
+const result=document.querySelector("#results");
+
+
 function getCC(){
   let num=Math.floor(Math.random()*3);
   if(num==0) return "rock";
   else if(num==1) return "paper";
-  else if(num==2) return "scissor";
+  else if(num==2) return "scissors";
 }
-function getHC(){
-  let play=prompt("enter your choice");
-  return play.toLowerCase();
 
-}
  let scoreCC=0;
  let scoreHC=0;
+ let cnt=0;
+ let gameOver=false;
 function playround(humanchoice, computerchoice){
-
+  let roundResult = "";
+  let winner="";
+  
+  if (gameOver) {
+    return;
+}
+  if(gameOver===false)
+  {
   if(humanchoice===computerchoice) {
-    console.log("Its a tie!");
+    roundResult = "its a tie";
+
+    cnt++;
   }
-  else if(humanchoice ==="rock" && computerchoice==="scissor" ||
-          humanchoice ==="scissor" && computerchoice==="paper" ||
+  else if(humanchoice ==="rock" && computerchoice==="scissors" ||
+          humanchoice ==="scissors" && computerchoice==="paper" ||
           humanchoice ==="paper" && computerchoice==="rock"  ) 
           {
-          console.log("You win!");
+          roundResult = "You win!";
           scoreHC++;
+          cnt++;
+          
           }
   else{
-    console.log("AI Wins!");
+    roundResult = "Ai win!";
     scoreCC++;
+    cnt++;
   }
+  if(cnt===5 ) { 
+    if(scoreHC > scoreCC)
+    {
+    winner = " you are winner , congrats " ;
+    }
+    else {
+    winner = " Ai are winner , better luck next time" ;
+    }
+    gameOver=true;
+  }
+ 
+}
+  result.textContent=`${roundResult}
+                      Current Score:
+                      1. Human :- ${scoreHC}
+                      2. Ai :- ${scoreCC}
+                      ${winner}`
+
+
 }
 
-function PlayGame()
-{
-  for(let i=0; i<5; i++)
-  {
-  const humanchoice=getHC();
-  const computerchoice=getCC();
-  playround(humanchoice,computerchoice);
-
-  }
-  console.log("Final Scores:");
-  console.log("Your Score:" , scoreHC);
-  console.log("AI score: ", scoreCC);
-
-  
-}
-PlayGame();
